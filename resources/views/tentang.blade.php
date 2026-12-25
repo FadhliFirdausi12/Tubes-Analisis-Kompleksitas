@@ -1,7 +1,7 @@
 <x-layouts.app title="Tentang Algoritma">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
 
-        {{-- Header halaman --}}
+        
         <p class="flex items-center gap-2 font-mono text-xs text-gray-600">
             <span class="w-3 h-3 bg-brand inline-block"></span> Referensi
         </p>
@@ -10,7 +10,7 @@
             Ringkasan cara kerja kedua pendekatan yang dibandingkan pada halaman Analisis.
         </p>
 
-        {{-- Dua kartu ringkasan --}}
+        
         <section class="mt-8 grid md:grid-cols-2 border border-ink bg-paper">
             <div class="p-6 md:border-r border-ink">
                 <h2 class="text-lg font-bold text-iter">O(t) — Iteratif</h2>
@@ -30,7 +30,7 @@
 
         <hr class="mt-10 border-gray-500">
 
-        {{-- Versi iteratif --}}
+        
         <section class="mt-8">
             <h2 class="text-lg font-bold">Versi iteratif</h2>
             <p class="font-mono text-[11px] leading-5 text-gray-700 mt-3 max-w-md">
@@ -44,7 +44,7 @@ kembalikan P0 * hasil</pre>
 
         <hr class="mt-10 border-gray-500">
 
-        {{-- Versi rekursif --}}
+        
         <section class="mt-8">
             <h2 class="text-lg font-bold">Versi rekursif</h2>
             <p class="font-mono text-[11px] leading-5 text-gray-700 mt-3 max-w-md">
@@ -60,7 +60,7 @@ kembalikan P0 * hasil</pre>
 
         <hr class="mt-10 border-gray-500">
 
-        {{-- Sumber data --}}
+        
         <section class="mt-8 pb-8">
             <h2 class="text-lg font-bold">Sumber data</h2>
             <p class="font-mono text-[11px] leading-5 text-gray-700 mt-3 max-w-md">

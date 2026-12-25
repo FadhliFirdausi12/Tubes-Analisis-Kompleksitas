@@ -1,7 +1,7 @@
 <x-layouts.app title="Dashboard">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
 
-        {{-- Hero --}}
+        
         <section>
             <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight max-w-xl">
                 Seberapa jauh pemangkatan cepat mengungguli cara naif?
@@ -13,10 +13,10 @@
             </p>
         </section>
 
-        {{-- Kartu utama --}}
+        
         <section class="mt-12 grid md:grid-cols-[3fr_2fr] border border-ink bg-paper">
 
-            {{-- Model pertumbuhan --}}
+            
             <div class="p-6 sm:p-8 md:border-r border-ink">
                 <p class="flex items-center gap-2 font-mono text-[11px] text-gray-700">
                     <span class="w-3 h-3 bg-iter inline-block"></span> Model Pertumbuhan Ekponensial
@@ -45,7 +45,7 @@
                 </div>
             </div>
 
-            {{-- Kompleksitas --}}
+            
             <div class="p-6 sm:p-8 border-t md:border-t-0 border-ink flex flex-col justify-center">
                 <h2 class="text-2xl font-bold">O(log t) vs O(t)</h2>
                 <p class="font-mono text-sm leading-6 mt-4">
@@ -55,7 +55,7 @@
             </div>
         </section>
 
-        {{-- Tiga kartu info --}}
+        
         <section class="mt-8 grid md:grid-cols-3 border border-ink bg-paper">
             <div class="p-5 md:border-r border-ink">
                 <p class="text-[11px] uppercase text-brand">Sumber Data</p>
