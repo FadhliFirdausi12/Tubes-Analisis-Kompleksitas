@@ -39,7 +39,7 @@ class BenchmarkController extends Controller
             // Batas t = 10.000: di atas itu (1+r)^t bisa melebihi batas angka PHP
             // (sekitar 1,8e308) dan menjadi INF. Dengan r maks ~2,13% (Gedebage),
             // batas amannya sekitar t = 33.000, jadi 10.000 aman untuk semua wilayah.
-            'sizes.*'  => 'integer|min:1|max:10000',
+            'sizes.*'  => 'required|integer|min:1',
             'iteratif' => 'required|boolean',
             'rekursif' => 'required|boolean',
         ]);
