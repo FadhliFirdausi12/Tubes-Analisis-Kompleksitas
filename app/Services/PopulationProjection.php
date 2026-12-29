@@ -12,7 +12,7 @@ namespace App\Services;
  *   t  = berapa tahun ke depan
  *
  * Masalah utamanya: menghitung (1 + r) pangkat t.
- *   - Cara naif (iteratif)  -> t kali perkalian        -> O(t)
+ *   - Cara naif (iteratif)  -> t ka  li perkalian        -> O(t)
  *   - Perpangkatan cepat    -> sekitar log2(t) perkalian -> O(log t)
  */
 class PopulationProjection

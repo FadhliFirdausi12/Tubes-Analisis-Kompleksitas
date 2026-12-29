@@ -49,7 +49,7 @@ class BenchmarkController extends Controller
             return response()->json(['message' => 'Pilih minimal satu algoritma.'], 422);
         }
 
-        // Ambil P0 dan r wilayah yang dipilih dari CSV
+        // Am bil P0 dan r wilayah yang dipilih dari CSV
         $w = $reader->find($data['wilayah']);
         if (! $w) {
             return response()->json(['message' => 'Wilayah tidak ditemukan.'], 422);

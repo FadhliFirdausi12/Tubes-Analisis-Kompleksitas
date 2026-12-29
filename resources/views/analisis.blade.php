@@ -439,7 +439,7 @@
             font-family="monospace"
             transform="rotate(-45 ${X(d.t)} ${H - Bt + 18})"
         >${fmtT(d.t)}</text>
-    `;
+        `;
 
                 });
 
