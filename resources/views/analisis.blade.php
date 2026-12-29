@@ -1,18 +1,4 @@
-{{--
-    HALAMAN ANALISIS (VIEW)
-    ------------------------------------------------------------------
-    Alur halaman:
-      1. BenchmarkController@index mengirim data wilayah dan default.
-      2. Blade menampilkan form parameter, tabel, dan grafik.
-      3. JavaScript mengirim input pengguna melalui POST /benchmark.
-      4. Controller meneruskan perhitungan ke PopulationProjection.
-      5. Hasil JSON diterima JavaScript untuk memperbarui tabel dan grafik.
 
-    CATATAN:
-    - Perhitungan proyeksi dan benchmark dilakukan di PHP.
-    - JavaScript hanya menangani input, pengiriman data, tabel, dan grafik.
-    - Ukuran input tidak dibatasi secara khusus sampai 10.000.
---}}
 
 <x-layouts.app title="Analisis">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
@@ -33,16 +19,14 @@
         </p>
 
 
-        {{-- ===== PANEL PARAMETER PENGUJIAN ===== --}}
+
         <section class="mt-8 border border-ink bg-paper p-5">
 
             <h2 class="font-bold text-lg">Parameter Pengujian</h2>
 
             <div class="mt-4 flex flex-wrap items-end gap-x-10 gap-y-5">
 
-                {{-- Pilihan wilayah.
-                     Data wilayah berasal dari CSV melalui PopulationDataReader.
-                     Wilayah menentukan P0 dan r pada rumus proyeksi. --}}
+
                 <div>
                     <p class="text-xs mb-2">Wilayah</p>
 
@@ -58,9 +42,7 @@
                 </div>
 
 
-                {{-- Pengalih metode ukuran input.
-                     Preset = memilih ukuran dari dropdown.
-                     Manual = memasukkan ukuran sendiri. --}}
+
                 <div>
                     <p class="text-xs mb-2">Metode Ukuran Input</p>
 
@@ -78,10 +60,7 @@
                 </div>
 
 
-                {{-- Ukuran input t.
-                     Dropdown menyediakan ukuran standar.
-                     Input manual menerima bilangan bulat positif.
-                     Tidak ada atribut max=10000. --}}
+
                 <div>
                     <p class="text-xs mb-2">Ukuran Input (t)</p>
 
@@ -101,9 +80,6 @@
                 </div>
 
 
-                {{-- Pilihan algoritma.
-                     Warna biru = iteratif.
-                     Warna oranye = rekursif. --}}
                 <div>
                     <p class="text-xs mb-2">Algoritma diuji</p>
 
@@ -123,8 +99,7 @@
                 </div>
 
 
-                {{-- Tombol menjalankan benchmark.
-                     Tombol dinonaktifkan sementara server menghitung. --}}
+
                 <div class="ml-auto text-right">
 
                     <p class="text-xs mb-3">
@@ -140,14 +115,12 @@
 
             </div>
 
-            {{-- Tempat menampilkan pesan kesalahan. --}}
             <p id="error" class="hidden mt-3 font-mono text-xs text-brand"></p>
 
         </section>
 
 
 
-        {{-- ===== PANEL HASIL PERBANDINGAN ===== --}}
         <section class="mt-8 border border-ink bg-paper p-6 sm:p-10">
 
             <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -156,7 +129,7 @@
                     Hasil Perbandingan
                 </h2>
 
-                {{-- Informasi populasi awal dan laju pertumbuhan wilayah. --}}
+
                 <p id="info" class="font-mono text-[10px] text-gray-500">
 
                     P₀ = {{ number_format($default['populasi'], 0, ',', '.') }}
@@ -170,9 +143,7 @@
 
             <div class="mt-6 grid gap-8 lg:grid-cols-2">
 
-                {{-- ===== TABEL HASIL BENCHMARK =====
-                     Isi tabel dibuat secara dinamis berdasarkan
-                     ukuran input yang dikirim dari server. --}}
+
                 <div class="overflow-x-auto">
 
                     <table class="w-full font-mono text-[11px]">
@@ -192,17 +163,13 @@
 
                     </table>
 
-                    {{-- Informasi jumlah pengulangan dan validasi hasil. --}}
+
                     <p id="meta" class="mt-3 font-mono text-[10px] text-gray-500"></p>
 
                 </div>
 
 
-                {{-- ===== GRAFIK PERBANDINGAN =====
-                     Grafik menggunakan SVG buatan sendiri.
-                     Sumbu X logaritmik dan sumbu Y linear.
-                     Semua titik data tetap ditampilkan.
-                     Label sumbu X disesuaikan agar tidak bertumpuk. --}}
+
                 <div class="border border-gray-400 bg-canvas p-2">
 
                     <svg id="chart" viewBox="0 0 420 290" class="w-full">
@@ -213,7 +180,7 @@
             </div>
 
 
-            {{-- Legenda warna dan kompleksitas teoritis algoritma. --}}
+
             <p class="mt-6 font-mono text-[11px] flex gap-6">
 
                 <span>
@@ -233,11 +200,10 @@
     </div>
 
 
-    {{-- ===== JAVASCRIPT HALAMAN ANALISIS =====
-         Script ditempatkan pada stack scripts di layout utama. --}}
+
     @push('scripts')
         <script>
-            // Daftar ukuran input standar untuk mode dropdown.
+
             const PRESETS = [1, 10, 100, 1000, 5000, 10000];
 
 
@@ -279,17 +245,6 @@
             $('mode-preset').onclick = () => setMode(false);
             $('mode-manual').onclick = () => setMode(true);
 
-
-
-            // ==================================================
-            // 2. MENGGAMBAR TABEL HASIL BENCHMARK
-            // ==================================================
-
-            // Menerima array hasil benchmark dari server.
-            // Setiap elemen berisi:
-            // t, iteratif, rekursif, proyeksi, dan sama.
-            //
-            // Nilai null berarti algoritma tidak dipilih.
 
             function renderTable(rows) {
 

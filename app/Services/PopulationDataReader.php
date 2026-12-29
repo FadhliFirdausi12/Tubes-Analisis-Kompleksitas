@@ -4,19 +4,7 @@ namespace App\Services;
 
 use RuntimeException;
 
-/**
- * Membaca data penduduk dari CSV BPS: resources/data/penduduk.csv
- *
- * Kolom yang dipakai (berdasarkan URUTAN kolom):
- *   kolom 1 = nama kecamatan
- *   kolom 2 = jumlah penduduk (jiwa)    -> jadi P0
- *   kolom 3 = laju pertumbuhan (%/tahun) -> jadi r
- *
- * Baris bernama "Bandung" = total Kota Bandung.
- * Baris kosong = akhir data; setelahnya hanya catatan kaki dan diabaikan.
- *
- * Tugas class ini hanya MEMBACA data, tidak menghitung apa pun.
- */
+
 class PopulationDataReader
 {
     public function all(): array
